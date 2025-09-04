@@ -1,0 +1,25 @@
+{
+  "name": "electron-vite-react-python",
+  "version": "1.0.0",
+  "main": "electron/main.js",
+"scripts": {
+  "dev": "concurrently \"npm:vite\" \"npm:electron\"",
+  "vite": "vite",
+  "electron": "wait-on tcp:5175 && electron .",
+  "build": "vite build",
+  "package": "npm run build && electron-builder"
+},
+  "dependencies": {
+    "python-shell": "^5.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.1",
+    "concurrently": "^8.2.2",
+    "electron": "^28.1.0",
+    "electron-builder": "^24.9.1",
+    "vite": "^5.0.10",
+    "wait-on": "^7.2.0"
+  }
+}
