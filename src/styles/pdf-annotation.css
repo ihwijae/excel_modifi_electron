@@ -1,0 +1,19 @@
+/* AnnotationLayer는 기본적으로 sans-serif로 표시됩니다.
+   여기서만 Pretendard로 바꿔 원본과 어울리게 맞춥니다. */
+
+.annotationLayer,
+.annotationLayer * {
+  font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic",
+               "Apple SD Gothic Neo", "Segoe UI", Arial, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 폼 입력 위젯(텍스트/셀렉트/버튼)도 동일 폰트로 */
+.annotationLayer .textWidgetAnnotation input,
+.annotationLayer .textWidgetAnnotation textarea,
+.annotationLayer .choiceWidgetAnnotation select,
+.annotationLayer .buttonWidgetAnnotation,
+.annotationLayer .linkAnnotation a {
+  font-family: inherit !important;
+}

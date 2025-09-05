@@ -99,7 +99,7 @@ body {
   flex-direction: column;
   gap: 15px;
   overflow-y: auto;
-  min-height: 0; /* [추가] Flexbox의 높이 계산 오류를 방지 */
+  min-height: 0; /* [추가] Flexbox의 높이 계산 오류를 방지 */   
   /* ... */
 }
 

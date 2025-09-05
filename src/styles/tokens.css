@@ -1,0 +1,99 @@
+/* === Design Tokens === */
+:root {
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --text: #111318;
+  --text-muted: #5b6270;
+  --border: rgba(0,0,0,0.08);
+  --primary: #2d6cdf;
+  --primary-ink: #ffffff;
+  --hover: rgba(45,108,223,0.06);
+
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 20px;
+
+  --radius: 12px;
+  --shadow-1: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+body { background: var(--bg); color: var(--text); }
+
+/* 카드/패널 */
+.app-surface {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+}
+
+/* 상단 툴바 */
+.topbar {
+  height: 56px;
+  padding: 0 var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+/* 버튼 */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  gap: 8px;
+  cursor: pointer;
+  transition: transform .02s ease, box-shadow .2s ease, background .2s ease;
+}
+.button:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+.button:active { transform: translateY(1px); }
+.button:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(45,108,223,0.14); }
+
+.button--primary { background: var(--primary); color: var(--primary-ink); border-color: transparent; }
+.button--ghost:hover { background: var(--hover); }
+.button--icon { width: 36px; padding: 0; }
+
+/* 입력/셀렉트 */
+.input, .select {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fff;
+  outline: none;
+}
+.input:focus, .select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(45,108,223,0.12);
+}
+
+/* 텍스트 컴포넌트 */
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: .2px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(45,108,223,0.12);
+  color: #1b3f8b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* 뷰어 외곽 여백 */
+.viewer-container { padding: var(--space-3); }

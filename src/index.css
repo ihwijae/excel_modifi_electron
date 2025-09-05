@@ -1,68 +1,283 @@
+/* src/index.css */
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --border-color: #e5e7eb;
+  --bg-color-light: #f9fafb;
+  --text-color: #111827;
+  --text-color-secondary: #6b7280;
+  --primary-color: #2563eb;
+  --primary-color-hover: #1d4ed8;
+  --save-color: #16a34a;
+  --save-color-hover: #15803d;
 }
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  background-color: #f3f4f6;
+  color: var(--text-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+#root {
+  width: 100vw;
+  height: 100vh;
+}
+
+/* --- 기본 레이아웃 --- */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.app-header {
+  padding: 8px 16px;
+  background-color: white;
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.main-content {
+  display: grid;
+  grid-template-columns: 3fr 2fr 450px; /* 뷰어:미리보기:컨트롤 = 3:2:고정값 */
+  gap: 12px;
+  padding: 12px;
+  height: 100%;
+  overflow: hidden;
+}
+
+.panel {
+  background-color: white;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* 패널 내부 스크롤을 위함 */
+}
+
+/* --- 탭 버튼 --- */
+.tab-nav button {
+  font-size: 15px;
+  padding: 8px 16px;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-right: 8px;
+  color: var(--text-color-secondary);
+  font-weight: 500;
+}
+.tab-nav button.active {
+  color: var(--primary-color);
+  border-bottom-color: var(--primary-color);
+}
+.tab-nav button:hover {
+  color: var(--primary-color);
+}
+
+/* --- 컨트롤 패널 --- */
+.controls-panel {
+  gap: 16px;
+  overflow-y: auto; /* 내용 많아지면 자동 스크롤 */
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.control-group.scrollable-group {
+  flex: 1; /* 남는 공간 모두 차지 */
+  min-height: 120px;
+}
+
+.group-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border-color);
+}
+.description {
+  font-size: 13px;
+  color: var(--text-color-secondary);
+  margin: 0;
+}
+
+/* --- 입력 요소 스타일 --- */
+.input-group {
+  display: flex;
+  gap: 4px;
+}
+input[type="text"], select {
+  flex-grow: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 14px;
+  min-width: 0;
+}
+input[type="text"]:read-only {
+  background-color: var(--bg-color-light);
+  cursor: not-allowed;
 }
 
 button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
+  padding: 8px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--bg-color-light);
   font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
   cursor: pointer;
-  transition: border-color 0.25s;
+  transition: background-color 0.2s;
+  white-space: nowrap;
 }
 button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  background-color: #f0f0f0;
+  border-color: #d1d5db;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+.input-group button {
+  flex-shrink: 0;
+}
+.input-group button[title] { /* 아이콘 버튼용 */
+  padding: 8px 10px;
+}
+
+
+.grid-layout {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+  align-items: center;
+}
+.grid-layout label {
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.button-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.action-buttons .save-button {
+  background-color: var(--save-color);
+  color: white;
+  border-color: var(--save-color);
+  font-weight: bold;
+}
+.action-buttons .save-button:hover {
+  background-color: var(--save-color-hover);
+  border-color: var(--save-color-hover);
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+.checkbox-group label {
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.placeholder-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+  color: var(--text-color-secondary);
+}
+
+
+/* --- 미리보기 패널 --- */
+.preview-panel {
+  font-size: 14px;
+  overflow-y: auto;
+}
+.preview-panel table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.preview-panel th, .preview-panel td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+.preview-panel th {
+  background-color: var(--bg-color-light);
+  font-weight: 600;
+}
+.preview-panel .kv-key {
+  width: 120px;
+  font-weight: 500;
+  color: #374151;
+}
+.preview-panel .kv-val {
+  display: flex;
+  align-items: center;
+}
+.preview-panel .kv-addr {
+  width: 60px;
+  text-align: center;
+  font-family: monospace;
+  color: var(--text-color-secondary);
+}
+
+/* --- 뷰어 패널 --- */
+.viewer-panel {
+  padding: 8px; /* 내부 컨텐츠와의 간격 */
+  background-color: #e5e7eb; /* 어두운 배경 */
+  justify-content: center;
+  align-items: center;
+}
+.viewer-content {
+  width: 100%;
+  height: 100%;
+  overflow: auto; /* 이미지가 크면 스크롤 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f9fafb;
+  border-radius: 6px;
+}
+.viewer-content img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.viewer-message {
+  text-align: center;
+  color: var(--text-color-secondary);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.pdf-info strong {
+  color: var(--text-color);
+}
+.pdf-info .file-path {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-top: 16px;
+  word-break: break-all;
+  padding: 0 20px;
+}
+
+.pdf-canvas {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
